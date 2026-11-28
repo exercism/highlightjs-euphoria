@@ -1,0 +1,9 @@
+<span class="hljs-type">sequence</span> a = <span class="hljs-string">&quot;Hello, world!&quot;</span>
+<span class="hljs-type">sequence</span> b = <span class="hljs-string">&quot;Tab<span class="hljs-char escape_">\t</span>New line<span class="hljs-char escape_">\n</span>Quote<span class="hljs-char escape_">\&quot;</span> Backslash<span class="hljs-char escape_">\\</span> Escape<span class="hljs-char escape_">\e</span>&quot;</span>
+<span class="hljs-type">sequence</span> c = <span class="hljs-string">&quot;<span class="hljs-char escape_">\x41</span><span class="hljs-char escape_">\u00e9</span><span class="hljs-char escape_">\U0001F600</span><span class="hljs-char escape_">\b1010</span>&quot;</span>
+<span class="hljs-type">sequence</span> d = <span class="hljs-string">`C:\raw\path`</span>
+<span class="hljs-type">sequence</span> e = <span class="hljs-string">&quot;&quot;&quot;Line one
+Line two with &quot;quotes&quot; and \n kept&quot;&quot;&quot;</span>
+<span class="hljs-type">sequence</span> f = <span class="hljs-string">x&quot;1F 2A 3B&quot;</span>
+<span class="hljs-type">sequence</span> g = <span class="hljs-string">b&quot;1010 0101&quot;</span>
+<span class="hljs-type">sequence</span> h = <span class="hljs-string">&quot;find -- not a comment&quot;</span>

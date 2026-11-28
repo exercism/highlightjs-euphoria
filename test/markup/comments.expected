@@ -1,0 +1,7 @@
+<span class="hljs-meta">#!/usr/bin/env eui</span>
+<span class="hljs-comment">-- A line comment</span>
+<span class="hljs-type">integer</span> x = <span class="hljs-number">1</span> <span class="hljs-comment">-- a comment after code</span>
+<span class="hljs-comment">/* A block comment
+   over two lines */</span>
+<span class="hljs-comment">/* An outer comment <span class="hljs-comment">/* with a nested one */</span> still a comment */</span>
+x = <span class="hljs-number">2</span>

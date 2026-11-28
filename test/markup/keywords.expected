@@ -1,0 +1,53 @@
+<span class="hljs-keyword">namespace</span> example
+<span class="hljs-keyword">include</span> <span class="hljs-string">std/sequence.e</span>
+<span class="hljs-keyword">public</span> <span class="hljs-keyword">include</span> <span class="hljs-string">std/map.e</span> <span class="hljs-keyword">as</span> map
+<span class="hljs-keyword">include</span> <span class="hljs-string">&quot;my lib/helpers.e&quot;</span>
+<span class="hljs-keyword">without</span> warning
+<span class="hljs-keyword">with</span> type_check
+
+<span class="hljs-keyword">enum</span> RED, GREEN = <span class="hljs-number">5</span>, BLUE
+<span class="hljs-keyword">constant</span> MAX = <span class="hljs-number">10</span>
+
+<span class="hljs-keyword">type</span> <span class="hljs-title function_">positive</span>(<span class="hljs-type">integer</span> n)
+    <span class="hljs-keyword">return</span> n &gt; <span class="hljs-number">0</span>
+<span class="hljs-keyword">end type</span>
+
+<span class="hljs-keyword">export</span> <span class="hljs-keyword">procedure</span> <span class="hljs-title function_">greet</span>(<span class="hljs-type">sequence</span> name)
+    <span class="hljs-built_in">puts</span>(<span class="hljs-number">1</span>, <span class="hljs-string">&quot;Hello, &quot;</span> &amp; name &amp; <span class="hljs-string">&quot;<span class="hljs-char escape_">\n</span>&quot;</span>)
+<span class="hljs-keyword">end procedure</span>
+
+<span class="hljs-keyword">global</span> <span class="hljs-keyword">function</span> <span class="hljs-title function_">total</span>(<span class="hljs-type">sequence</span> items)
+    <span class="hljs-type">atom</span> sum = <span class="hljs-number">0</span>
+    <span class="hljs-keyword">for</span> i = <span class="hljs-number">1</span> <span class="hljs-keyword">to</span> <span class="hljs-built_in">length</span>(items) <span class="hljs-keyword">by</span> <span class="hljs-number">1</span> <span class="hljs-keyword">do</span>
+        <span class="hljs-keyword">if</span> <span class="hljs-built_in">equal</span>(items[i], {}) <span class="hljs-keyword">then</span>
+            <span class="hljs-keyword">continue</span>
+        <span class="hljs-keyword">elsif</span> <span class="hljs-keyword">not</span> <span class="hljs-type">atom</span>(items[i]) <span class="hljs-keyword">or</span> i &gt; MAX <span class="hljs-keyword">then</span>
+            <span class="hljs-keyword">exit</span>
+        <span class="hljs-keyword">else</span>
+            sum += items[i]
+        <span class="hljs-keyword">end if</span>
+    <span class="hljs-keyword">end for</span>
+    <span class="hljs-keyword">while</span> sum &gt; <span class="hljs-number">100</span> <span class="hljs-keyword">do</span>
+        sum = <span class="hljs-built_in">floor</span>(sum / <span class="hljs-number">2</span>)
+    <span class="hljs-keyword">end while</span>
+    <span class="hljs-keyword">loop</span> <span class="hljs-keyword">do</span>
+        sum -= <span class="hljs-number">1</span>
+        <span class="hljs-keyword">until</span> sum &lt; <span class="hljs-number">50</span>
+    <span class="hljs-keyword">end loop</span>
+    <span class="hljs-keyword">switch</span> sum <span class="hljs-keyword">with</span> <span class="hljs-keyword">fallthru</span> <span class="hljs-keyword">do</span>
+        <span class="hljs-keyword">case</span> <span class="hljs-number">1</span>, <span class="hljs-number">2</span> <span class="hljs-keyword">then</span>
+            <span class="hljs-keyword">break</span>
+        <span class="hljs-keyword">case</span> <span class="hljs-keyword">else</span>
+            sum = <span class="hljs-built_in">remainder</span>(sum, <span class="hljs-number">7</span>)
+    <span class="hljs-keyword">end switch</span>
+    <span class="hljs-keyword">ifdef</span> WINDOWS <span class="hljs-keyword">then</span>
+        sum = <span class="hljs-built_in">xor_bits</span>(sum, <span class="hljs-number">1</span>)
+    <span class="hljs-keyword">elsifdef</span> LINUX <span class="hljs-keyword">then</span>
+        sum = <span class="hljs-built_in">and_bits</span>(sum, <span class="hljs-number">1</span>)
+    <span class="hljs-keyword">elsedef</span>
+        sum = <span class="hljs-literal">TRUE</span>
+    <span class="hljs-keyword">end ifdef</span>
+    <span class="hljs-type">object</span> o = map:new()
+    <span class="hljs-type">integer</span> id = <span class="hljs-built_in">routine_id</span>(<span class="hljs-string">&quot;greet&quot;</span>)
+    <span class="hljs-keyword">return</span> sum
+<span class="hljs-keyword">end function</span>

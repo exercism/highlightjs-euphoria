@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Euphoria playground</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/default.min.css"
+    />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+  </head>
+  <body>
+    <pre><code class="language-euphoria">namespace example
+include std/sequence.e
+public include std/map.e as map
+include "my lib/helpers.e"
+without warning
+with type_check
+
+enum RED, GREEN = 5, BLUE
+constant MAX = 10
+
+type positive(integer n)
+    return n &gt; 0
+end type
+
+export procedure greet(sequence name)
+    puts(1, "Hello, " &amp; name &amp; "\n")
+end procedure
+
+global function total(sequence items)
+    atom sum = 0
+    for i = 1 to length(items) by 1 do
+        if equal(items[i], {}) then
+            continue
+        elsif not atom(items[i]) or i &gt; MAX then
+            exit
+        else
+            sum += items[i]
+        end if
+    end for
+    while sum &gt; 100 do
+        sum = floor(sum / 2)
+    end while
+    loop do
+        sum -= 1
+        until sum &lt; 50
+    end loop
+    switch sum with fallthru do
+        case 1, 2 then
+            break
+        case else
+            sum = remainder(sum, 7)
+    end switch
+    ifdef WINDOWS then
+        sum = xor_bits(sum, 1)
+    elsifdef LINUX then
+        sum = and_bits(sum, 1)
+    elsedef
+        sum = TRUE
+    end ifdef
+    object o = map:new()
+    integer id = routine_id("greet")
+    return sum
+end function
+
+sequence a = "Hello, world!"
+sequence b = "Tab\tNew line\nQuote\" Backslash\\ Escape\e"
+sequence c = "\x41\u00e9\U0001F600\b1010"
+sequence d = `C:\raw\path`
+sequence e = """Line one
+Line two with "quotes" and \n kept"""
+sequence f = x"1F 2A 3B"
+sequence g = b"1010 0101"
+sequence h = "find -- not a comment"
+
+atom a = 42
+atom b = 1_000_000
+atom c = 3.14159
+atom d = .5
+atom e = 1e6
+atom f = 6.02E-23
+atom g = #FF + #1a_2b
+atom h = 0xFF + 0b1010 + 0t17 + 0d99
+sequence s = list[2..$]
+sequence t = list[1..3]
+
+-- A line comment
+integer x = 1 -- a comment after code
+/* A block comment
+   over two lines */
+/* An outer comment /* with a nested one */ still a comment */
+x = 2
+</code></pre>
+    <script type="module">
+      import hljsDefineEuphoria from "./src/euphoria.ts";
+      hljs.registerLanguage("euphoria", hljsDefineEuphoria);
+      hljs.highlightAll();
+    </script>
+  </body>
+</html>

@@ -1,0 +1,8 @@
+integer a = 'a'
+integer b = '\n'
+integer c = '\''
+integer d = '"'
+integer e = '\x41'
+if ch >= 'a' and ch <= 'z' then
+    ch -= 'a' - 'A'
+end if

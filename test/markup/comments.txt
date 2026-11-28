@@ -1,0 +1,7 @@
+#!/usr/bin/env eui
+-- A line comment
+integer x = 1 -- a comment after code
+/* A block comment
+   over two lines */
+/* An outer comment /* with a nested one */ still a comment */
+x = 2

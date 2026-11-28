@@ -1,0 +1,9 @@
+sequence a = "Hello, world!"
+sequence b = "Tab\tNew line\nQuote\" Backslash\\ Escape\e"
+sequence c = "\x41\u00e9\U0001F600\b1010"
+sequence d = `C:\raw\path`
+sequence e = """Line one
+Line two with "quotes" and \n kept"""
+sequence f = x"1F 2A 3B"
+sequence g = b"1010 0101"
+sequence h = "find -- not a comment"

@@ -1,0 +1,37 @@
+<span class="hljs-keyword">include</span> <span class="hljs-string">std/sequence.e</span>
+<span class="hljs-keyword">include</span> <span class="hljs-string">std/map.e</span>
+
+map bracketPairs = new_from_kvpairs(
+    {
+        {<span class="hljs-string">&#x27;]&#x27;</span>, <span class="hljs-string">&#x27;[&#x27;</span>},
+        {<span class="hljs-string">&#x27;}&#x27;</span>, <span class="hljs-string">&#x27;{&#x27;</span>},
+        {<span class="hljs-string">&#x27;)&#x27;</span>, <span class="hljs-string">&#x27;(&#x27;</span>}
+    }
+)
+
+<span class="hljs-keyword">public</span> <span class="hljs-keyword">function</span> <span class="hljs-title function_">isPaired</span>(<span class="hljs-type">sequence</span> string) 
+    <span class="hljs-type">sequence</span> stack = {}
+    <span class="hljs-keyword">for</span> i = <span class="hljs-number">1</span> <span class="hljs-keyword">to</span> <span class="hljs-built_in">length</span>(string) <span class="hljs-keyword">do</span>
+        <span class="hljs-type">atom</span> chr = string[i]
+        <span class="hljs-keyword">switch</span> chr <span class="hljs-keyword">with</span> <span class="hljs-keyword">fallthru</span> <span class="hljs-keyword">do</span>
+            <span class="hljs-keyword">case</span> <span class="hljs-string">&#x27;[&#x27;</span> <span class="hljs-keyword">then</span>
+            <span class="hljs-keyword">case</span> <span class="hljs-string">&#x27;{&#x27;</span> <span class="hljs-keyword">then</span>
+            <span class="hljs-keyword">case</span> <span class="hljs-string">&#x27;(&#x27;</span> <span class="hljs-keyword">then</span>
+                stack = <span class="hljs-built_in">prepend</span>(stack, chr)
+                <span class="hljs-keyword">break</span>
+            <span class="hljs-keyword">case</span> <span class="hljs-string">&#x27;]&#x27;</span> <span class="hljs-keyword">then</span>
+            <span class="hljs-keyword">case</span> <span class="hljs-string">&#x27;}&#x27;</span> <span class="hljs-keyword">then</span>
+            <span class="hljs-keyword">case</span> <span class="hljs-string">&#x27;)&#x27;</span> <span class="hljs-keyword">then</span>
+                <span class="hljs-keyword">if</span> <span class="hljs-built_in">length</span>(stack) = <span class="hljs-number">0</span> <span class="hljs-keyword">then</span>
+                    <span class="hljs-keyword">return</span> <span class="hljs-number">0</span>
+                <span class="hljs-keyword">end if</span>
+
+                <span class="hljs-keyword">if</span> stack[<span class="hljs-number">1</span>] != get(bracketPairs, chr) <span class="hljs-keyword">then</span>
+                    <span class="hljs-keyword">return</span> <span class="hljs-number">0</span>
+                <span class="hljs-keyword">end if</span>
+                stack = <span class="hljs-built_in">tail</span>(stack)
+        <span class="hljs-keyword">end switch</span>
+    <span class="hljs-keyword">end for</span>
+
+    <span class="hljs-keyword">return</span> <span class="hljs-built_in">length</span>(stack) = <span class="hljs-number">0</span>
+<span class="hljs-keyword">end function</span>

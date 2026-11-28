@@ -1,0 +1,39 @@
+<span class="hljs-keyword">public</span> <span class="hljs-keyword">function</span> <span class="hljs-title function_">proteins</span>(<span class="hljs-type">sequence</span> strand)
+    <span class="hljs-type">sequence</span> result = {}
+
+    <span class="hljs-keyword">while</span> <span class="hljs-built_in">length</span>(strand) &gt;= <span class="hljs-number">3</span> <span class="hljs-keyword">do</span>
+        <span class="hljs-type">sequence</span> rna = strand[<span class="hljs-number">1</span>..<span class="hljs-number">3</span>]
+        strand = strand[<span class="hljs-number">4</span>..$]
+
+        <span class="hljs-type">sequence</span> protein = rna_to_protein(rna)
+        <span class="hljs-keyword">switch</span> protein <span class="hljs-keyword">do</span>
+            <span class="hljs-keyword">case</span> <span class="hljs-string">&quot;ERR&quot;</span> <span class="hljs-keyword">then</span>
+                <span class="hljs-keyword">return</span> {}
+            <span class="hljs-keyword">case</span> <span class="hljs-string">&quot;STOP&quot;</span> <span class="hljs-keyword">then</span>
+                <span class="hljs-keyword">return</span> result
+            <span class="hljs-keyword">case</span> <span class="hljs-keyword">else</span>
+                result = <span class="hljs-built_in">append</span>(result, protein)
+        <span class="hljs-keyword">end switch</span>
+    <span class="hljs-keyword">end while</span>
+
+    <span class="hljs-keyword">if</span> <span class="hljs-built_in">length</span>(strand) &gt; <span class="hljs-number">0</span> <span class="hljs-keyword">then</span>
+        <span class="hljs-comment">-- invalid rna</span>
+        <span class="hljs-keyword">return</span> {}
+    <span class="hljs-keyword">end if</span>
+
+    <span class="hljs-keyword">return</span> result
+<span class="hljs-keyword">end function</span>
+
+<span class="hljs-keyword">function</span> <span class="hljs-title function_">rna_to_protein</span>(<span class="hljs-type">sequence</span> rna)
+    <span class="hljs-keyword">switch</span> rna <span class="hljs-keyword">do</span>
+        <span class="hljs-keyword">case</span> <span class="hljs-string">&quot;AUG&quot;</span>                      <span class="hljs-keyword">then</span> <span class="hljs-keyword">return</span> <span class="hljs-string">&quot;Methionine&quot;</span>
+        <span class="hljs-keyword">case</span> <span class="hljs-string">&quot;UUU&quot;</span>, <span class="hljs-string">&quot;UUC&quot;</span>               <span class="hljs-keyword">then</span> <span class="hljs-keyword">return</span> <span class="hljs-string">&quot;Phenylalanine&quot;</span>
+        <span class="hljs-keyword">case</span> <span class="hljs-string">&quot;UUA&quot;</span>, <span class="hljs-string">&quot;UUG&quot;</span>               <span class="hljs-keyword">then</span> <span class="hljs-keyword">return</span> <span class="hljs-string">&quot;Leucine&quot;</span>
+        <span class="hljs-keyword">case</span> <span class="hljs-string">&quot;UCU&quot;</span>, <span class="hljs-string">&quot;UCC&quot;</span>, <span class="hljs-string">&quot;UCA&quot;</span>, <span class="hljs-string">&quot;UCG&quot;</span> <span class="hljs-keyword">then</span> <span class="hljs-keyword">return</span> <span class="hljs-string">&quot;Serine&quot;</span>
+        <span class="hljs-keyword">case</span> <span class="hljs-string">&quot;UAU&quot;</span>, <span class="hljs-string">&quot;UAC&quot;</span>               <span class="hljs-keyword">then</span> <span class="hljs-keyword">return</span> <span class="hljs-string">&quot;Tyrosine&quot;</span>
+        <span class="hljs-keyword">case</span> <span class="hljs-string">&quot;UGU&quot;</span>, <span class="hljs-string">&quot;UGC&quot;</span>               <span class="hljs-keyword">then</span> <span class="hljs-keyword">return</span> <span class="hljs-string">&quot;Cysteine&quot;</span>
+        <span class="hljs-keyword">case</span> <span class="hljs-string">&quot;UGG&quot;</span>                      <span class="hljs-keyword">then</span> <span class="hljs-keyword">return</span> <span class="hljs-string">&quot;Tryptophan&quot;</span>
+        <span class="hljs-keyword">case</span> <span class="hljs-string">&quot;UAA&quot;</span>, <span class="hljs-string">&quot;UAG&quot;</span>, <span class="hljs-string">&quot;UGA&quot;</span>        <span class="hljs-keyword">then</span> <span class="hljs-keyword">return</span> <span class="hljs-string">&quot;STOP&quot;</span>
+        <span class="hljs-keyword">case</span> <span class="hljs-keyword">else</span>                            <span class="hljs-keyword">return</span> <span class="hljs-string">&quot;ERR&quot;</span>
+    <span class="hljs-keyword">end switch</span>
+<span class="hljs-keyword">end function</span>

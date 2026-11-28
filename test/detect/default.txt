@@ -1,0 +1,53 @@
+namespace example
+include std/sequence.e
+public include std/map.e as map
+include "my lib/helpers.e"
+without warning
+with type_check
+
+enum RED, GREEN = 5, BLUE
+constant MAX = 10
+
+type positive(integer n)
+    return n > 0
+end type
+
+export procedure greet(sequence name)
+    puts(1, "Hello, " & name & "\n")
+end procedure
+
+global function total(sequence items)
+    atom sum = 0
+    for i = 1 to length(items) by 1 do
+        if equal(items[i], {}) then
+            continue
+        elsif not atom(items[i]) or i > MAX then
+            exit
+        else
+            sum += items[i]
+        end if
+    end for
+    while sum > 100 do
+        sum = floor(sum / 2)
+    end while
+    loop do
+        sum -= 1
+        until sum < 50
+    end loop
+    switch sum with fallthru do
+        case 1, 2 then
+            break
+        case else
+            sum = remainder(sum, 7)
+    end switch
+    ifdef WINDOWS then
+        sum = xor_bits(sum, 1)
+    elsifdef LINUX then
+        sum = and_bits(sum, 1)
+    elsedef
+        sum = TRUE
+    end ifdef
+    object o = map:new()
+    integer id = routine_id("greet")
+    return sum
+end function

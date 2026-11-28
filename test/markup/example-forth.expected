@@ -1,0 +1,233 @@
+<span class="hljs-keyword">include</span> <span class="hljs-string">std/sequence.e</span> 
+<span class="hljs-keyword">include</span> <span class="hljs-string">std/stack.e</span>
+<span class="hljs-keyword">include</span> <span class="hljs-string">std/map.e</span>
+<span class="hljs-keyword">include</span> <span class="hljs-string">std/convert.e</span>
+<span class="hljs-keyword">include</span> <span class="hljs-string">std/text.e</span> 
+<span class="hljs-keyword">include</span> <span class="hljs-string">std/types.e</span>
+<span class="hljs-keyword">include</span> <span class="hljs-string">std/math.e</span> 
+
+map Dictionary = map:new()
+stack Stack = stack:new()
+<span class="hljs-type">object</span> Error
+
+<span class="hljs-keyword">enum</span> FAIL = <span class="hljs-number">0</span>, OK
+<span class="hljs-keyword">enum</span> UNKNOWN, FUNC, VALUE 
+
+<span class="hljs-keyword">constant</span> ERROR_EMPTY_STACK = <span class="hljs-string">&quot;empty stack&quot;</span>
+<span class="hljs-keyword">constant</span> ERROR_ONLY_ONE_VALUE = <span class="hljs-string">&quot;only one value on the stack&quot;</span>
+<span class="hljs-keyword">constant</span> ERROR_DIVIDE_BY_ZERO = <span class="hljs-string">&quot;divide by zero&quot;</span>
+<span class="hljs-keyword">constant</span> ERROR_UNDEFINED_OPERATION = <span class="hljs-string">&quot;undefined operation&quot;</span>
+<span class="hljs-keyword">constant</span> ERROR_UNKNOWN_WORD = <span class="hljs-string">&quot;unknown word&quot;</span>
+
+<span class="hljs-keyword">without</span> warning
+
+<span class="hljs-keyword">procedure</span> <span class="hljs-title function_">dup</span>()
+    <span class="hljs-keyword">if</span> stack:size(Stack) &gt; <span class="hljs-number">0</span> <span class="hljs-keyword">then</span>
+        stack:push(Stack, stack:at(Stack,<span class="hljs-number">1</span>))
+    <span class="hljs-keyword">else</span> 
+        Error = ERROR_EMPTY_STACK
+    <span class="hljs-keyword">end if</span>
+<span class="hljs-keyword">end procedure</span>
+
+<span class="hljs-keyword">procedure</span> <span class="hljs-title function_">swap</span>()
+    <span class="hljs-keyword">if</span> stack:size(Stack) &gt; <span class="hljs-number">1</span> <span class="hljs-keyword">then</span>
+        <span class="hljs-type">object</span> p1 = stack:pop(Stack)
+        <span class="hljs-type">object</span> p2 = stack:pop(Stack)
+        stack:push(Stack, p1)
+        stack:push(Stack, p2)
+    <span class="hljs-keyword">else</span>
+        <span class="hljs-keyword">if</span> stack:size(Stack) = <span class="hljs-number">0</span> <span class="hljs-keyword">then</span>
+            Error = ERROR_EMPTY_STACK
+        <span class="hljs-keyword">else</span>
+            Error = ERROR_ONLY_ONE_VALUE
+        <span class="hljs-keyword">end if</span>
+    <span class="hljs-keyword">end if</span>
+<span class="hljs-keyword">end procedure</span>
+
+<span class="hljs-keyword">procedure</span> <span class="hljs-title function_">drop</span>() 
+    <span class="hljs-keyword">if</span> stack:size(Stack) &gt; <span class="hljs-number">0</span> <span class="hljs-keyword">then</span>
+        stack:pop(Stack)
+    <span class="hljs-keyword">else</span>
+        Error = ERROR_EMPTY_STACK
+    <span class="hljs-keyword">end if</span>
+<span class="hljs-keyword">end procedure</span> 
+
+<span class="hljs-keyword">procedure</span> <span class="hljs-title function_">over</span>()
+    <span class="hljs-keyword">if</span> stack:size(Stack) &gt; <span class="hljs-number">1</span> <span class="hljs-keyword">then</span>
+        stack:push(Stack, stack:at(Stack,<span class="hljs-number">2</span>))
+    <span class="hljs-keyword">else</span>
+        <span class="hljs-keyword">if</span> stack:size(Stack) = <span class="hljs-number">0</span> <span class="hljs-keyword">then</span>   
+            Error = ERROR_EMPTY_STACK
+        <span class="hljs-keyword">else</span>
+            Error = ERROR_ONLY_ONE_VALUE
+        <span class="hljs-keyword">end if</span>
+    <span class="hljs-keyword">end if</span>
+<span class="hljs-keyword">end procedure</span> 
+
+<span class="hljs-keyword">procedure</span> <span class="hljs-title function_">plus</span>()
+    <span class="hljs-keyword">if</span> stack:size(Stack) &gt;= <span class="hljs-number">2</span> <span class="hljs-keyword">then</span>
+        <span class="hljs-type">object</span> p2 = stack:pop(Stack)
+        <span class="hljs-type">object</span> p1 = stack:pop(Stack)
+        stack:push(Stack, p1 + p2)
+    <span class="hljs-keyword">else</span>
+        <span class="hljs-keyword">if</span> stack:size(Stack) = <span class="hljs-number">0</span> <span class="hljs-keyword">then</span>
+            Error = ERROR_EMPTY_STACK
+        <span class="hljs-keyword">else</span>
+            Error = ERROR_ONLY_ONE_VALUE
+        <span class="hljs-keyword">end if</span>
+    <span class="hljs-keyword">end if</span>
+<span class="hljs-keyword">end procedure</span> 
+
+<span class="hljs-keyword">procedure</span> <span class="hljs-title function_">minus</span>()
+    <span class="hljs-keyword">if</span> stack:size(Stack) &gt;= <span class="hljs-number">2</span> <span class="hljs-keyword">then</span>
+        <span class="hljs-type">object</span> p2 = stack:pop(Stack)
+        <span class="hljs-type">object</span> p1 = stack:pop(Stack)
+        stack:push(Stack, p1 - p2)
+    <span class="hljs-keyword">else</span>
+        <span class="hljs-keyword">if</span> stack:size(Stack) = <span class="hljs-number">0</span> <span class="hljs-keyword">then</span>
+            Error = ERROR_EMPTY_STACK
+        <span class="hljs-keyword">else</span>
+            Error = ERROR_ONLY_ONE_VALUE
+        <span class="hljs-keyword">end if</span>
+    <span class="hljs-keyword">end if</span>
+<span class="hljs-keyword">end procedure</span> 
+
+<span class="hljs-keyword">procedure</span> <span class="hljs-title function_">times</span>()
+    <span class="hljs-keyword">if</span> stack:size(Stack) &gt;= <span class="hljs-number">2</span> <span class="hljs-keyword">then</span>
+        <span class="hljs-type">object</span> p2 = stack:pop(Stack)
+        <span class="hljs-type">object</span> p1 = stack:pop(Stack)
+        stack:push(Stack, p1 * p2)
+    <span class="hljs-keyword">else</span>
+        <span class="hljs-keyword">if</span> stack:size(Stack) = <span class="hljs-number">0</span> <span class="hljs-keyword">then</span>
+            Error = ERROR_EMPTY_STACK
+        <span class="hljs-keyword">else</span>
+            Error = ERROR_ONLY_ONE_VALUE
+        <span class="hljs-keyword">end if</span>
+    <span class="hljs-keyword">end if</span>
+    
+<span class="hljs-keyword">end procedure</span> 
+
+<span class="hljs-keyword">procedure</span> <span class="hljs-title function_">idiv</span>()
+    <span class="hljs-keyword">if</span> stack:size(Stack) &gt;= <span class="hljs-number">2</span> <span class="hljs-keyword">then</span>
+        <span class="hljs-type">object</span> p2 = stack:pop(Stack)
+        <span class="hljs-type">object</span> p1 = stack:pop(Stack)
+        <span class="hljs-keyword">if</span> p2 = <span class="hljs-number">0</span> <span class="hljs-keyword">then</span> 
+            Error = ERROR_DIVIDE_BY_ZERO
+        <span class="hljs-keyword">else</span> 
+            stack:push(Stack, trunc(p1 / p2))
+        <span class="hljs-keyword">end if</span>
+    <span class="hljs-keyword">else</span>
+        <span class="hljs-keyword">if</span> stack:size(Stack) = <span class="hljs-number">0</span> <span class="hljs-keyword">then</span>
+            Error = ERROR_EMPTY_STACK
+        <span class="hljs-keyword">else</span>
+            Error = ERROR_ONLY_ONE_VALUE
+        <span class="hljs-keyword">end if</span>
+    <span class="hljs-keyword">end if</span>
+    
+<span class="hljs-keyword">end procedure</span> 
+
+<span class="hljs-keyword">procedure</span> <span class="hljs-title function_">setup_dictionary</span>()
+    map:put(Dictionary, <span class="hljs-string">&quot;DUP&quot;</span>, {FUNC, <span class="hljs-built_in">routine_id</span>(<span class="hljs-string">&quot;dup&quot;</span>)})
+    map:put(Dictionary, <span class="hljs-string">&quot;SWAP&quot;</span>, {FUNC, <span class="hljs-built_in">routine_id</span>(<span class="hljs-string">&quot;swap&quot;</span>)})
+    map:put(Dictionary, <span class="hljs-string">&quot;DROP&quot;</span>, {FUNC, <span class="hljs-built_in">routine_id</span>(<span class="hljs-string">&quot;drop&quot;</span>)})
+    map:put(Dictionary, <span class="hljs-string">&quot;OVER&quot;</span>, {FUNC, <span class="hljs-built_in">routine_id</span>(<span class="hljs-string">&quot;over&quot;</span>)})
+    
+    map:put(Dictionary, <span class="hljs-string">&quot;+&quot;</span>, {FUNC, <span class="hljs-built_in">routine_id</span>(<span class="hljs-string">&quot;plus&quot;</span>)})
+    map:put(Dictionary, <span class="hljs-string">&quot;-&quot;</span>, {FUNC, <span class="hljs-built_in">routine_id</span>(<span class="hljs-string">&quot;minus&quot;</span>)})
+    map:put(Dictionary, <span class="hljs-string">&quot;*&quot;</span>, {FUNC, <span class="hljs-built_in">routine_id</span>(<span class="hljs-string">&quot;times&quot;</span>)})
+    map:put(Dictionary, <span class="hljs-string">&quot;/&quot;</span>, {FUNC, <span class="hljs-built_in">routine_id</span>(<span class="hljs-string">&quot;idiv&quot;</span>)})
+    
+<span class="hljs-keyword">end procedure</span>
+
+
+<span class="hljs-keyword">function</span> <span class="hljs-title function_">dump</span>() 
+    <span class="hljs-type">sequence</span> dump = {}
+    <span class="hljs-keyword">while</span> <span class="hljs-keyword">not</span> stack:is_empty(Stack) <span class="hljs-keyword">do</span>
+        dump = <span class="hljs-built_in">prepend</span>(dump, stack:pop(Stack))
+    <span class="hljs-keyword">end while</span>
+    <span class="hljs-keyword">return</span> dump
+<span class="hljs-keyword">end function</span>
+
+<span class="hljs-keyword">procedure</span> <span class="hljs-title function_">definition</span> (<span class="hljs-type">sequence</span> parts)
+    <span class="hljs-type">sequence</span> interpreted = {}
+    <span class="hljs-keyword">for</span> i = <span class="hljs-number">2</span> <span class="hljs-keyword">to</span> <span class="hljs-built_in">length</span>(parts) <span class="hljs-keyword">do</span>
+        <span class="hljs-keyword">if</span> map:has(Dictionary, parts[i]) <span class="hljs-keyword">then</span>
+            <span class="hljs-type">object</span> item = map:get(Dictionary, parts[i], {UNKNOWN, ERROR_UNDEFINED_OPERATION})
+            <span class="hljs-keyword">switch</span> item[<span class="hljs-number">1</span>] <span class="hljs-keyword">do</span>
+                <span class="hljs-keyword">case</span> UNKNOWN <span class="hljs-keyword">then</span>
+                    Error = item[<span class="hljs-number">2</span>]
+                <span class="hljs-keyword">case</span> FUNC <span class="hljs-keyword">then</span>
+                    interpreted = <span class="hljs-built_in">append</span>(interpreted, parts[i])
+                <span class="hljs-keyword">case</span> VALUE <span class="hljs-keyword">then</span>
+                    interpreted = <span class="hljs-built_in">append</span>(interpreted, item[<span class="hljs-number">2</span>])
+            <span class="hljs-keyword">end switch</span>
+        <span class="hljs-keyword">else</span> 
+            interpreted = <span class="hljs-built_in">append</span>(interpreted, parts[i])
+        <span class="hljs-keyword">end if</span>
+    <span class="hljs-keyword">end for</span>
+    <span class="hljs-type">object</span> key_is_number = to_number(parts[<span class="hljs-number">1</span>],<span class="hljs-number">1</span>)
+    <span class="hljs-keyword">if</span> key_is_number[<span class="hljs-number">2</span>] &gt; <span class="hljs-number">0</span> <span class="hljs-keyword">then</span>
+        map:put(Dictionary, parts[<span class="hljs-number">1</span>], {VALUE, join(interpreted)})
+    <span class="hljs-keyword">else</span>
+        Error = <span class="hljs-string">&quot;illegal operation&quot;</span>
+    <span class="hljs-keyword">end if</span>
+<span class="hljs-keyword">end procedure</span>
+
+<span class="hljs-keyword">procedure</span> <span class="hljs-title function_">number_or_word</span>(<span class="hljs-type">sequence</span> part)
+    <span class="hljs-keyword">if</span> map:has(Dictionary, part) <span class="hljs-keyword">then</span>
+        <span class="hljs-type">object</span> id_or_sequence = map:get(Dictionary, part, -<span class="hljs-number">1</span>)
+        <span class="hljs-keyword">if</span> id_or_sequence[<span class="hljs-number">1</span>] = FUNC <span class="hljs-keyword">then</span>
+            <span class="hljs-built_in">call_proc</span>(id_or_sequence[<span class="hljs-number">2</span>])
+        <span class="hljs-keyword">elsif</span> id_or_sequence[<span class="hljs-number">1</span>] = VALUE <span class="hljs-keyword">then</span>
+            interpret(id_or_sequence[<span class="hljs-number">2</span>])
+        <span class="hljs-keyword">else</span>
+            Error = ERROR_UNKNOWN_WORD
+        <span class="hljs-keyword">end if</span> 
+    <span class="hljs-keyword">else</span>
+        <span class="hljs-type">object</span> num = to_number(part, <span class="hljs-number">1</span>)
+        <span class="hljs-keyword">if</span> num[<span class="hljs-number">2</span>] = <span class="hljs-number">0</span> <span class="hljs-keyword">then</span>
+            stack:push(Stack, num[<span class="hljs-number">1</span>])
+        <span class="hljs-keyword">else</span> 
+            Error = ERROR_UNDEFINED_OPERATION
+        <span class="hljs-keyword">end if</span>
+    <span class="hljs-keyword">end if</span>
+<span class="hljs-keyword">end procedure</span>
+
+<span class="hljs-keyword">public</span> <span class="hljs-keyword">function</span> <span class="hljs-title function_">evaluate</span>(<span class="hljs-type">sequence</span> instructions)
+    map:clear(Dictionary)
+    stack:clear(Stack)
+    setup_dictionary()
+    Error = -<span class="hljs-number">1</span>
+    <span class="hljs-keyword">if</span> sequence_array(instructions) <span class="hljs-keyword">then</span>
+        <span class="hljs-keyword">for</span> i = <span class="hljs-number">1</span> <span class="hljs-keyword">to</span> <span class="hljs-built_in">length</span>(instructions) <span class="hljs-keyword">do</span>
+            interpret(instructions[i])
+        <span class="hljs-keyword">end for</span>
+    <span class="hljs-keyword">else</span>    
+        interpret(instructions)
+    <span class="hljs-keyword">end if</span>
+    <span class="hljs-keyword">if</span> <span class="hljs-type">sequence</span>(Error) <span class="hljs-keyword">then</span>
+        <span class="hljs-keyword">return</span> Error
+    <span class="hljs-keyword">else</span> 
+        <span class="hljs-keyword">return</span> dump() 
+    <span class="hljs-keyword">end if</span>
+<span class="hljs-keyword">end function</span>
+
+<span class="hljs-keyword">procedure</span> <span class="hljs-title function_">interpret</span>(<span class="hljs-type">sequence</span> instructions)
+    <span class="hljs-type">sequence</span> parts = split(upper(instructions))
+    <span class="hljs-type">integer</span> cursor = <span class="hljs-number">1</span>
+    <span class="hljs-keyword">while</span> cursor &lt;= <span class="hljs-built_in">length</span>(parts) <span class="hljs-keyword">do</span>
+        <span class="hljs-type">sequence</span> part = parts[cursor]
+        <span class="hljs-keyword">if</span> <span class="hljs-built_in">equal</span>(part, <span class="hljs-string">&quot;:&quot;</span>) <span class="hljs-keyword">then</span>
+            <span class="hljs-type">integer</span> semi = <span class="hljs-built_in">find</span>(<span class="hljs-string">&quot;;&quot;</span>, parts)
+            <span class="hljs-keyword">if</span> semi &gt; <span class="hljs-number">0</span> <span class="hljs-keyword">then</span>
+                definition(parts[cursor + <span class="hljs-number">1</span>..semi - <span class="hljs-number">1</span>])
+            <span class="hljs-keyword">end if</span>
+            parts = <span class="hljs-built_in">remove</span>(parts, cursor, semi)
+            cursor -= <span class="hljs-number">1</span>
+        <span class="hljs-keyword">else</span>
+            number_or_word(part)
+        <span class="hljs-keyword">end if</span>
+        cursor += <span class="hljs-number">1</span>
+    <span class="hljs-keyword">end while</span>
+    
+<span class="hljs-keyword">end procedure</span>

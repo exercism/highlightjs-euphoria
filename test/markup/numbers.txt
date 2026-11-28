@@ -1,0 +1,10 @@
+atom a = 42
+atom b = 1_000_000
+atom c = 3.14159
+atom d = .5
+atom e = 1e6
+atom f = 6.02E-23
+atom g = #FF + #1a_2b
+atom h = 0xFF + 0b1010 + 0t17 + 0d99
+sequence s = list[2..$]
+sequence t = list[1..3]

@@ -1,0 +1,13 @@
+<span class="hljs-keyword">include</span> <span class="hljs-string">std/sequence.e</span>
+<span class="hljs-keyword">include</span> <span class="hljs-string">std/text.e</span>
+
+<span class="hljs-keyword">public</span> <span class="hljs-keyword">function</span> <span class="hljs-title function_">acronym</span>(<span class="hljs-type">sequence</span> s)
+    <span class="hljs-type">sequence</span> result = <span class="hljs-string">&quot;&quot;</span>
+    <span class="hljs-type">sequence</span> words = split_any(upper(s), <span class="hljs-string">&quot; -_&quot;</span>)
+    <span class="hljs-keyword">for</span> i = <span class="hljs-number">1</span> <span class="hljs-keyword">to</span> <span class="hljs-built_in">length</span>(words) <span class="hljs-keyword">do</span>
+        <span class="hljs-keyword">if</span> <span class="hljs-built_in">length</span>(words[i]) &gt; <span class="hljs-number">0</span> <span class="hljs-keyword">then</span>
+            result = <span class="hljs-built_in">append</span>(result, words[i][<span class="hljs-number">1</span>])
+        <span class="hljs-keyword">end if</span>
+    <span class="hljs-keyword">end for</span>
+    <span class="hljs-keyword">return</span> result
+<span class="hljs-keyword">end function</span>
