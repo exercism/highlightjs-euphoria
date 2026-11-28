@@ -1,6 +1,6 @@
 {
   "name": "@exercism/highlightjs-euphoria",
-  "version": "0.0.1",
+  "version": "1.0.0",
   "description": "Euphoria (OpenEuphoria) language support for Highlight.js",
   "author": {
     "name": "Exercism"
